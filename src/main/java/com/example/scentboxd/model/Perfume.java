@@ -36,9 +36,15 @@ public class Perfume extends ScentItem {
     }
 
     public void addNote(String note) {
-        if (note != null && !note.isBlank()) {
-            notes.add(note);
+        if (note == null || note.isBlank()) {
+            throw new IllegalArgumentException("Note darf nicht leer sein.");
         }
+        notes.add(note.trim());
+    }
+    public void setNotes(List<String> notes) {
+        // Erstellt eine neue ArrayList als Kopie (Defensive Copy),
+        // damit externe Änderungen an der Liste 'notes' das Objekt nicht beeinflussen.
+        this.notes = (notes != null) ? new ArrayList<>(notes) : new ArrayList<>();
     }
 
     public int getReleaseYear() {
@@ -46,6 +52,9 @@ public class Perfume extends ScentItem {
     }
 
     public void setReleaseYear(int releaseYear) {
+        if(releaseYear < 0) {
+            throw new IllegalArgumentException("Release year darf nicht negativ sein.");
+        }
         this.releaseYear = releaseYear;
     }
 
