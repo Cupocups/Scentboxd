@@ -7,7 +7,7 @@ module com.example.scentboxd {
     opens com.example.scentboxd to javafx.fxml;
     exports com.example.scentboxd.model;
     exports com.example.scentboxd.service;
-    exports com.example.scentboxd.ui;
-    exports com.example.scentboxd.exception;
-    exports com.example.scentboxd.network;
+//    exports com.example.scentboxd.ui;
+//    exports com.example.scentboxd.exception;
+//    exports com.example.scentboxd.network;
 }

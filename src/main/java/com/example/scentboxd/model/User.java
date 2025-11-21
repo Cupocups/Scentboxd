@@ -26,7 +26,7 @@ public class User {
     }
 
     public void setId(int id) {
-        if (id < -1) {
+        if (id < 0) {
             throw new IllegalArgumentException("ID darf nicht negativ sein.");
         }
         this.id = id;
@@ -51,7 +51,7 @@ public class User {
         if (passwordHash == null || passwordHash.isBlank()) {
             throw new IllegalArgumentException("PasswordHash darf nicht leer sein.");
         }
-        this.passwordHash = passwordHash;
+        this.passwordHash = passwordHash.trim();
     }
 
     public String getEmail() {
