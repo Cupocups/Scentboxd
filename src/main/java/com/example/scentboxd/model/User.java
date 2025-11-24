@@ -17,7 +17,7 @@ public class User {
 
     // Überladener Konstruktor ohne ID (z. B. vor Speicherung)
     public User(String username, String passwordHash, String email) {
-        this(-1, username, passwordHash, email);
+        this(0, username, passwordHash, email);
     }
 
     // Getter & Setter
@@ -63,6 +63,14 @@ public class User {
             throw new IllegalArgumentException("Ungültige E-Mail-Adresse.");
         }
         this.email = email.trim();
+    }
+
+    public boolean canEditPerfumes() {
+        return false; // Standard: darf nicht bearbeiten
+    }
+
+    public String getDisplayName() {
+        return getUsername();
     }
 
     @Override
